@@ -1,4 +1,4 @@
-name: Android APK
+name: Akış Android APK
 on:
   workflow_dispatch:
   push:
@@ -24,6 +24,11 @@ jobs:
       - name: Restore generated Android tooling
         run: flutter create --no-pub --platforms android --org com.teleporter --project-name teleporter .
       - run: flutter pub get
+      - name: Generate app icon and splash screen
+        run: |
+          dart run tool/prepare_branding.dart
+          dart run flutter_launcher_icons
+          dart run flutter_native_splash:create
       - run: flutter analyze --no-pub
       - run: flutter test --no-pub
       - name: Build Android ARM64 APK
@@ -34,10 +39,11 @@ jobs:
           GH_REPO: ${{ github.repository }}
           BUILD_SHA: ${{ github.sha }}
         run: |
-          cp build/app/outputs/flutter-apk/app-release.apk teleporter-android.apk
-          printf '%s\n' 'Android telefonundan teleporter-android.apk dosyasını indirip açarak kur.' '' 'Kamera önizlemesi, akan konuşma metni, hız ve yazı boyutu ayarı, sesli video kaydı ve paylaşım.' '' 'Yazılar kaydedilen videoda görünmez. İlk deneme sürümüdür; gerçek telefonda test edilmelidir.' > release-notes.md
-          if ! gh release view v1.0.0 >/dev/null 2>&1; then
-            gh release create v1.0.0 --target "$BUILD_SHA" --title "Teleporter 1.0.0 — Android" --notes-file release-notes.md --draft
+          cp build/app/outputs/flutter-apk/app-release.apk akis-android.apk
+          printf '%s\n' 'Android telefonundan akis-android.apk dosyasını indirip açarak kur.' '' 'Akış 1.1.0: yeni uygulama adı, kamera ve metin simgesi, uyumlu açılış ekranı ve uygulama içi logo. Kamera önizlemesi, akan konuşma metni ve sesli video kaydı.' '' 'Yazılar kaydedilen videoda görünmez. İlk deneme sürümüdür; gerçek telefonda test edilmelidir.' > release-notes.md
+          if ! gh release view v1.1.0 >/dev/null 2>&1; then
+            gh release create v1.1.0 --target "$BUILD_SHA" --title "Akış 1.1.0 — Android" --notes-file release-notes.md --draft
           fi
-          gh release upload v1.0.0 teleporter-android.apk --clobber
-          gh release edit v1.0.0 --target "$BUILD_SHA" --title "Teleporter 1.0.0 — Android" --notes-file release-notes.md --draft=false --latest
+          gh release upload v1.1.0 akis-android.apk --clobber
+          gh release edit v1.1.0 --target "$BUILD_SHA" --title "Akış 1.1.0 — Android" --notes-file release-notes.md --draft=false --latest
+
