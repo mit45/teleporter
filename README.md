@@ -1,4 +1,4 @@
-# Teleporter
+# Akış
 
 Kamera önizlemesi üzerinde konuşma metnini kaydırarak YouTube videoları çekmek için Flutter uygulaması.
 
@@ -16,3 +16,8 @@ Android: `flutter pub get`, `flutter run` veya `flutter build apk --debug`.
 iOS: macOS ve Xcode ile `flutter run`. Kamera ve mikrofon izinlerini ver.
 
 Gerçek cihazda kamera, mikrofon, yön değiştirme, arka plana geçiş ve video paylaşımı denenmelidir.
+
+
+Görsel kimlik: koyu yeşil zemin, limon yeşili kamera/metin simgesi. Android ve iOS uygulama adı: Akış.
+İkon ve açılış kaynaklarını üretmek için: dart run tool/prepare_branding.dart, dart run flutter_launcher_icons, dart run flutter_native_splash:create.
+

@@ -1,7 +1,7 @@
 name: teleporter
 description: Kamera ile video cekerken konusma metnini okuma uygulamasi.
 publish_to: none
-version: 1.0.0+1
+version: 1.1.0+2
 environment:
   sdk: ^3.11.0
 dependencies:
@@ -16,5 +16,34 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.4
+  flutter_native_splash: ^2.4.7
+  image: ^4.5.4
 flutter:
   uses-material-design: true
+  assets:
+    - assets/branding/
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: assets/branding/akis-icon.png
+  min_sdk_android: 24
+  remove_alpha_ios: true
+  adaptive_icon_background: "#00160E"
+  adaptive_icon_foreground: assets/branding/akis-icon.png
+  adaptive_icon_foreground_inset: 0
+
+flutter_native_splash:
+  color: "#00160E"
+  color_dark: "#00160E"
+  image: assets/branding/akis-splash.png
+  image_dark: assets/branding/akis-splash.png
+  web: false
+  android_12:
+    color: "#00160E"
+    color_dark: "#00160E"
+    image: assets/branding/akis-icon.png
+    image_dark: assets/branding/akis-icon.png
+    icon_background_color: "#00160E"
+

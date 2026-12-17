@@ -10,15 +10,15 @@ import 'package:wakelock_plus/wakelock_plus.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(const TeleporterApp());
+  runApp(const AkisApp());
 }
 
-class TeleporterApp extends StatelessWidget {
-  const TeleporterApp({super.key});
+class AkisApp extends StatelessWidget {
+  const AkisApp({super.key});
   @override
   Widget build(BuildContext context) => MaterialApp(
     debugShowCheckedModeBanner: false,
-    title: 'Teleporter',
+    title: 'Akış',
     theme: ThemeData(
       brightness: Brightness.dark,
       colorSchemeSeed: const Color(0xFFB8F56A),
@@ -190,7 +190,7 @@ class _StudioState extends State<Studio>
       final folder = Directory('${dir.path}/recordings');
       await folder.create(recursive: true);
       final saved = await File(video.path).copy(
-        '${folder.path}/teleporter_${DateTime.now().millisecondsSinceEpoch}.mp4',
+        '${folder.path}/akis_${DateTime.now().millisecondsSinceEpoch}.mp4',
       );
       _message('Video kaydedildi. Kayıtlar bölümünden paylaşabilirsin.');
       if (mounted) {
@@ -399,7 +399,7 @@ class _StudioState extends State<Studio>
         ? 0
         : DateTime.now().difference(_started!).inSeconds;
     return Scaffold(
-      backgroundColor: const Color(0xFF101410),
+      backgroundColor: const Color(0xFF00160E),
       body: Stack(
         children: [
           Positioned.fill(
@@ -434,14 +434,22 @@ class _StudioState extends State<Studio>
                   ),
                   child: Row(
                     children: [
-                      const Icon(Icons.short_text, color: Color(0xFFB8F56A)),
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(10),
+                        child: Image.asset(
+                          'assets/branding/akis-header.png',
+                          width: 36,
+                          height: 36,
+                          semanticLabel: 'Akış logosu',
+                        ),
+                      ),
                       const SizedBox(width: 8),
                       const Text(
-                        'teleporter',
+                        'Akış',
                         style: TextStyle(
                           fontWeight: FontWeight.w800,
                           fontSize: 25,
-                          letterSpacing: -1,
+                          letterSpacing: -0.5,
                         ),
                       ),
                       const Spacer(),

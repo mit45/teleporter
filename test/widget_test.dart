@@ -14,9 +14,9 @@ void main() {
   testWidgets('Camera failure keeps script and playback usable', (
     tester,
   ) async {
-    await tester.pumpWidget(const TeleporterApp());
+    await tester.pumpWidget(const AkisApp());
     await tester.pump(const Duration(milliseconds: 100));
-    expect(find.text('teleporter'), findsOneWidget);
+    expect(find.text('Akış'), findsOneWidget);
     expect(find.textContaining('Merhaba!'), findsOneWidget);
     await tester.tap(find.byIcon(Icons.play_arrow).last);
     await tester.pump(const Duration(milliseconds: 100));
