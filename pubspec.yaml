@@ -7,6 +7,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  flutter_native_splash: ^2.4.7
   camera: ^0.11.4
   shared_preferences: ^2.5.4
   path_provider: ^2.1.5
@@ -17,13 +18,11 @@ dev_dependencies:
     sdk: flutter
   flutter_lints: ^6.0.0
   flutter_launcher_icons: ^0.14.4
-  flutter_native_splash: ^2.4.7
   image: ^4.5.4
 flutter:
   uses-material-design: true
   assets:
     - assets/branding/
-
 flutter_launcher_icons:
   android: true
   ios: true
@@ -33,7 +32,6 @@ flutter_launcher_icons:
   adaptive_icon_background: "#00160E"
   adaptive_icon_foreground: assets/branding/akis-icon.png
   adaptive_icon_foreground_inset: 0
-
 flutter_native_splash:
   color: "#00160E"
   color_dark: "#00160E"
@@ -46,4 +44,3 @@ flutter_native_splash:
     image: assets/branding/akis-icon.png
     image_dark: assets/branding/akis-icon.png
     icon_background_color: "#00160E"
-
